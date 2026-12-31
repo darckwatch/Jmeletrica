@@ -5,17 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Galeria | JM Elétrica</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/feather-icons"></script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox-plus-jquery.min.js"></script>
-  <style>
-    body { font-family: 'Inter', sans-serif; background-color: #111827; color: #F3F4F6; }
-    .service-card { transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; }
-    .service-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(250, 204, 21, 0.12); }
-  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/feather-icons"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox-plus-jquery.min.js"></script>
+<style>
+  body { font-family: 'Inter', sans-serif; background-color: #111827; color: #F3F4F6; }
+  .service-card { transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; border: 1px solid #1f2937; }
+  .service-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(250, 204, 21, 0.12); border-color: rgba(250, 204, 21, 0.35); }
+  .gallery-item { transition: transform 0.2s ease-in-out; border: 1px solid #1f2937; }
+  .gallery-item:hover { transform: translateY(-4px); border-color: rgba(250, 204, 21, 0.5); }
+</style>
+  
 </head>
 <body class="bg-gray-900 text-gray-100">
   <header class="bg-gray-950 border-b border-yellow-500/20 sticky top-0 z-50">
@@ -28,6 +31,7 @@
     </div>
   </header>
 
+  
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
     <section class="text-center mb-16">
       <p class="text-sm uppercase tracking-[0.3em] text-yellow-400 mb-4">Galeria Completa</p>
@@ -35,9 +39,8 @@
       <p class="text-gray-400 max-w-3xl mx-auto">Navegue pelas categorias organizadas pelas pastas do site. Cada página mostra as fotos correspondentes à categoria.</p>
     </section>
     <section class="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-
-          <a href="/galeria/compressores/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/compressores/chiaperini%20Compressor%20de%20Ar%20Industrial%20Motor%20Blindado%2060.webp" alt="Compressores" class="h-52 w-full object-cover rounded-2xl mb-5">
+          <a href="/galeria/compressores/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300 block">
+            <img src="/galeria/compressores/chiaperini%20Compressor%20de%20Ar%20Industrial%20Motor%20Blindado%2060.webp" alt="Compressores" class="h-52 w-full object-cover rounded-3xl mb-5">
             <div class="flex items-center gap-3 mb-4 text-yellow-400">
               <i data-feather="cloud" class="h-8 w-8"></i>
               <span class="text-lg font-semibold">Compressores</span>
@@ -46,8 +49,8 @@
             <span class="mt-6 inline-block font-semibold text-yellow-400">Ver categoria →</span>
           </a>
 
-          <a href="/galeria/esmerilhadeira/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/esmerilhadeira/bosch.png" alt="Esmerilhadeiras" class="h-52 w-full object-cover rounded-2xl mb-5">
+          <a href="/galeria/esmerilhadeira/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300 block">
+            <img src="/galeria/esmerilhadeira/bosch.png" alt="Esmerilhadeiras" class="h-52 w-full object-cover rounded-3xl mb-5">
             <div class="flex items-center gap-3 mb-4 text-yellow-400">
               <i data-feather="scissors" class="h-8 w-8"></i>
               <span class="text-lg font-semibold">Esmerilhadeiras</span>
@@ -56,8 +59,8 @@
             <span class="mt-6 inline-block font-semibold text-yellow-400">Ver categoria →</span>
           </a>
 
-          <a href="/galeria/extrusoras/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/extrusoras/index.html" alt="Extrusoras" class="h-52 w-full object-cover rounded-2xl mb-5">
+          <a href="/galeria/extrusoras/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300 block">
+            <img src="/galeria/extrusoras/maquina%20extrusora%20solda%20plastico%20industrial.jpg" alt="Extrusoras" class="h-52 w-full object-cover rounded-3xl mb-5">
             <div class="flex items-center gap-3 mb-4 text-yellow-400">
               <i data-feather="cpu" class="h-8 w-8"></i>
               <span class="text-lg font-semibold">Extrusoras</span>
@@ -66,8 +69,8 @@
             <span class="mt-6 inline-block font-semibold text-yellow-400">Ver categoria →</span>
           </a>
 
-          <a href="/galeria/fotos/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/fotos/carregadorBateria1.jpg" alt="Fotos Gerais" class="h-52 w-full object-cover rounded-2xl mb-5">
+          <a href="/galeria/fotos/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300 block">
+            <img src="/galeria/fotos/carregadorBateria1.jpg" alt="Fotos Gerais" class="h-52 w-full object-cover rounded-3xl mb-5">
             <div class="flex items-center gap-3 mb-4 text-yellow-400">
               <i data-feather="image" class="h-8 w-8"></i>
               <span class="text-lg font-semibold">Fotos Gerais</span>
@@ -76,8 +79,8 @@
             <span class="mt-6 inline-block font-semibold text-yellow-400">Ver categoria →</span>
           </a>
 
-          <a href="/galeria/geradores/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/geradores/gerador%20de%20energia%20branco%20B4T%203500.webp" alt="Geradores" class="h-52 w-full object-cover rounded-2xl mb-5">
+          <a href="/galeria/geradores/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300 block">
+            <img src="/galeria/geradores/gerador%20de%20energia%20branco%20B4T%203500.webp" alt="Geradores" class="h-52 w-full object-cover rounded-3xl mb-5">
             <div class="flex items-center gap-3 mb-4 text-yellow-400">
               <i data-feather="battery" class="h-8 w-8"></i>
               <span class="text-lg font-semibold">Geradores</span>
@@ -86,8 +89,8 @@
             <span class="mt-6 inline-block font-semibold text-yellow-400">Ver categoria →</span>
           </a>
 
-          <a href="/galeria/lixadeira/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/lixadeira/index.html" alt="Lixadeiras" class="h-52 w-full object-cover rounded-2xl mb-5">
+          <a href="/galeria/lixadeira/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300 block">
+            <img src="/galeria/lixadeira/Lixadeira%20Makita.webp" alt="Lixadeiras" class="h-52 w-full object-cover rounded-3xl mb-5">
             <div class="flex items-center gap-3 mb-4 text-yellow-400">
               <i data-feather="award" class="h-8 w-8"></i>
               <span class="text-lg font-semibold">Lixadeiras</span>
@@ -96,8 +99,8 @@
             <span class="mt-6 inline-block font-semibold text-yellow-400">Ver categoria →</span>
           </a>
 
-          <a href="/galeria/maquinas%20de%20solda%20diversas%20marcas%20e%20modelos/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/maquinas%20de%20solda%20diversas%20marcas%20e%20modelos/balmer%20vulcano%20mig%20465.webp" alt="Máquinas de Solda" class="h-52 w-full object-cover rounded-2xl mb-5">
+          <a href="/galeria/maquinas%20de%20solda%20diversas%20marcas%20e%20modelos/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300 block">
+            <img src="/galeria/maquinas%20de%20solda%20diversas%20marcas%20e%20modelos/balmer%20vulcano%20mig%20465.webp" alt="Máquinas de Solda" class="h-52 w-full object-cover rounded-3xl mb-5">
             <div class="flex items-center gap-3 mb-4 text-yellow-400">
               <i data-feather="zap" class="h-8 w-8"></i>
               <span class="text-lg font-semibold">Máquinas de Solda</span>
@@ -106,8 +109,8 @@
             <span class="mt-6 inline-block font-semibold text-yellow-400">Ver categoria →</span>
           </a>
 
-          <a href="/galeria/marteletes%20variados/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/marteletes%20variados/bosch%2030%20kg.jpg" alt="Marteletes" class="h-52 w-full object-cover rounded-2xl mb-5">
+          <a href="/galeria/marteletes%20variados/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300 block">
+            <img src="/galeria/marteletes%20variados/bosch%2030%20kg.jpg" alt="Marteletes" class="h-52 w-full object-cover rounded-3xl mb-5">
             <div class="flex items-center gap-3 mb-4 text-yellow-400">
               <i data-feather="hammer" class="h-8 w-8"></i>
               <span class="text-lg font-semibold">Marteletes</span>
@@ -116,8 +119,8 @@
             <span class="mt-6 inline-block font-semibold text-yellow-400">Ver categoria →</span>
           </a>
 
-          <a href="/galeria/motores/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/motores/index.html" alt="Motores" class="h-52 w-full object-cover rounded-2xl mb-5">
+          <a href="/galeria/motores/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300 block">
+            <img src="/galeria/motores/MOTOR%20500CV.jpg" alt="Motores" class="h-52 w-full object-cover rounded-3xl mb-5">
             <div class="flex items-center gap-3 mb-4 text-yellow-400">
               <i data-feather="refresh-cw" class="h-8 w-8"></i>
               <span class="text-lg font-semibold">Motores</span>
@@ -126,8 +129,8 @@
             <span class="mt-6 inline-block font-semibold text-yellow-400">Ver categoria →</span>
           </a>
 
-          <a href="/galeria/parafusadeira/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/parafusadeira/Black-Decker.webp" alt="Parafusadeiras" class="h-52 w-full object-cover rounded-2xl mb-5">
+          <a href="/galeria/parafusadeira/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300 block">
+            <img src="/galeria/parafusadeira/Black-Decker.webp" alt="Parafusadeiras" class="h-52 w-full object-cover rounded-3xl mb-5">
             <div class="flex items-center gap-3 mb-4 text-yellow-400">
               <i data-feather="tool" class="h-8 w-8"></i>
               <span class="text-lg font-semibold">Parafusadeiras</span>
@@ -136,8 +139,8 @@
             <span class="mt-6 inline-block font-semibold text-yellow-400">Ver categoria →</span>
           </a>
 
-          <a href="/galeria/politrz/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/politrz/bosch.jpg" alt="Politrizes" class="h-52 w-full object-cover rounded-2xl mb-5">
+          <a href="/galeria/politrz/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300 block">
+            <img src="/galeria/politrz/bosch.jpg" alt="Politrizes" class="h-52 w-full object-cover rounded-3xl mb-5">
             <div class="flex items-center gap-3 mb-4 text-yellow-400">
               <i data-feather="circle" class="h-8 w-8"></i>
               <span class="text-lg font-semibold">Politrizes</span>
@@ -146,8 +149,8 @@
             <span class="mt-6 inline-block font-semibold text-yellow-400">Ver categoria →</span>
           </a>
 
-          <a href="/galeria/repuxadeira/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/repuxadeira/index.html" alt="Repuxadeiras" class="h-52 w-full object-cover rounded-2xl mb-5">
+          <a href="/galeria/repuxadeira/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300 block">
+            <img src="/galeria/repuxadeira/repuxadeira%20v8.jpg" alt="Repuxadeiras" class="h-52 w-full object-cover rounded-3xl mb-5">
             <div class="flex items-center gap-3 mb-4 text-yellow-400">
               <i data-feather="corner-up-left" class="h-8 w-8"></i>
               <span class="text-lg font-semibold">Repuxadeiras</span>
@@ -156,8 +159,8 @@
             <span class="mt-6 inline-block font-semibold text-yellow-400">Ver categoria →</span>
           </a>
 
-          <a href="/galeria/serra%20marmore/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/serra%20marmore/black%2Bdecker.jpg" alt="Serra Mármore" class="h-52 w-full object-cover rounded-2xl mb-5">
+          <a href="/galeria/serra%20marmore/" class="service-card bg-gray-900 p-8 rounded-3xl shadow-xl hover:bg-gray-800 transition-colors duration-300 block">
+            <img src="/galeria/serra%20marmore/black%2Bdecker.jpg" alt="Serra Mármore" class="h-52 w-full object-cover rounded-3xl mb-5">
             <div class="flex items-center gap-3 mb-4 text-yellow-400">
               <i data-feather="rotate-cw" class="h-8 w-8"></i>
               <span class="text-lg font-semibold">Serra Mármore</span>

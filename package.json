@@ -2,9 +2,11 @@
   "name": "jm-eletrica-backend",
   "version": "1.0.0",
   "description": "Proxy para a API Gemini para o site JM Elétrica",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
-    "start": "node index.js"
+    "dev": "node server.js",
+    "start": "node server.js",
+    "gallery": "python generate_gallery.py"
   },
   "author": "",
   "license": "ISC",
