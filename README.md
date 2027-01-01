@@ -1,79 +1,63 @@
-# JM Elétrica — Site Empresarial
+# JM Elétrica — Site Portfólio
 
-Site da empresa de soluções elétricas industriais e residenciais (Alagoas/AL).
+Site institucional e portfólio da JM Elétrica, empresa de soluções elétricas industriais e residenciais em Rio Largo/AL.
 
-## 🎨 Identidade visual mantida
-- Tema escuro (`gray-900` / `slate-950`) com amarelo da marca (`yellow-400` / `#facc15`)
-- Fonte **Inter**, ícones **Feather**, lightbox **Lightbox2** nas galerias
-- Layout responsivo, Tailwind CSS via CDN
+## 🎨 Identidade visual
+- Tema escuro (`gray-900` / `#111827`) com amarelo da marca (`yellow-400` / `#facc15`)
+- Fonte **Inter**, ícones **Feather**, Tailwind CSS via CDN
+- Layout responsivo, com cards de serviços/acervo e **popup de imagens na própria página**
 
-## 🐞 O que foi corrigido nesta atualização
+## ✨ O que o site tem
+- **Portfólio em popup**: os 6 serviços e as 12 categorias de equipamentos abrem um modal na mesma página, com imagem em destaque, miniaturas, navegação por setas, teclado (`←` `→` `Esc`) e swipe no celular. Nada de redirecionar nem abrir nova aba.
+- **Manifesto automático**: `generate_gallery.py` lê as imagens de `public/galeria/` e gera `public/galeria/galeria-data.js` (usado pelos popups). Para atualizar, rode `npm run gallery` ou faça um push na `main` (o GitHub Actions regenera no deploy).
+- **Contato direto**: WhatsApp com mensagem pré-preenchida, e-mail, endereço e mapa do Google Maps (o endereço exibido acompanha a localização do mapa), além de botão flutuante de WhatsApp.
+- **Nossa História** e canais de redes sociais.
 
-1. **Galeria (2 tipos de bug corrigidos)**
-   - A página principal da galeria referenciava ficheiros `index.html` como se fossem imagens (ex: `/galeria/extrusoras/index.html`). Agora o gerador ignora `index.html` e ficheiros não-imagem.
-   - As páginas de categoria geradas pelo Python incluíam o próprio `index.html` dentro da grade de fotos e usavam cores diferentes do restante do site (`slate-950`). Agora todas as páginas da galeria usam a mesma identidade visual do site principal e exibem apenas imagens.
-   - Renovei `generate_gallery.py`: ele lê as pastas de `public/galeria/`, pula `index.html` e gera o índice + uma página por categoria, consistente com o site.
-
-2. **Página de login** (`public/login.html`): antes era uma cópia exata do painel admin. Agora é uma página de autenticação real com Google (Firebase) que redireciona para o painel administrativo.
-
-3. **Painel administrativo / ERP** (`public/admin.html`): concluído com
-   - Dashboard com estatísticas e gráfico de tráfego
-   - CRUD de Serviços, Máquinas de Aluguel e Clientes
-   - **Galeria**: gestão de imagens por serviço (URL direta do Google Drive/Imgur/etc.)
-   - **Orçamentos**: cliente, itens, total automático, status, validade
-   - **Ordens de Serviço (OS)**: número automático, cliente, descrição, valor, status
-   - Todos os dados ficam no Firestore (Firebase) via `public/database.js`
-
-4. **Menu de visualização e teste em tempo real**
-   - Rode `npm run dev` (ou `node server.js`) para iniciar um servidor local em `http://127.0.0.1:3000`.
-   - A raiz (`/`) é um menu com todas as páginas do site, status online/offline e links para abrir.
-   - **Live reload**: qualquer alteração nos ficheiros de `public/` recarrega as páginas abertas automaticamente — ideal para testar antes de commitar.
-
-5. **Deploy automático (qualquer commit na `main`)**
-   - `.github/workflows/deploy.yml`: a cada push na `main`, o GitHub Actions roda `python generate_gallery.py` e publica a pasta `public/` no **GitHub Pages**. O site atualiza sozinho em cerca de 1 minuto.
-   - Alternativa: conectar o repositório ao **Vercel** (existe `vercel.json`). O Vercel executa as funções serverless de `/api/` (Diagnóstico por IA e Tabela de preços com IA), que precisam da variável de ambiente `GEMINI_API_KEY`.
+> Não há mais ERP, login administrativo, diagnóstico por IA nem páginas separadas de galeria neste repositório. O ERP será refeito do zero futuramente.
 
 ## 🛠️ Como rodar localmente
 
 ```bash
-# Instalar dependências (apenas node-fetch, já no package-lock)
+# Instalar dependências (não há dependências obrigatórias no momento)
 npm install
 
-# Servidor de desenvolvimento com live reload e menu de teste
+# Servidor local com live reload
 npm run dev
-# Abre http://127.0.0.1:3000 com o menu de visualização
+```
 
-# Regenerar páginas da galeria a partir das imagens nas pastas
+- Site: `http://127.0.0.1:3000/`
+- Menu de teste (lista de páginas HTML de `public/`): `http://127.0.0.1:3000/dev`
+- Celular na mesma rede Wi-Fi: use o IP local do computador mostrado no terminal, por exemplo `http://192.168.0.190:3000/` (o servidor escuta em `0.0.0.0`, aceitando conexões da rede local).
+
+Qualquer alteração em `public/` recarrega a página automaticamente.
+
+## 🖼️ Galeria / imagens
+
+- As fotos ficam em `public/galeria/` (pastas por categoria como `compressores/`, `motores/`, `fotos/`, etc.).
+- As listas dos serviços da home e das categorias ficam em `generate_gallery.py`.
+- Para adicionar fotos: coloque os arquivos na pasta da categoria, ajuste `generate_gallery.py` se quiser um serviço novo e rode:
+
+```bash
 npm run gallery
 ```
 
-## 🔐 Área administrativa
-
-1. Acesse `/login.html`.
-2. Entre com a conta Google autorizada.
-3. Você é redirecionado para `/admin.html` (ERP).
-4. Módulos disponíveis no menu lateral: Dashboard, Serviços, Aluguel de Máquinas, Galeria, Clientes, Orçamentos, Ordens de Serviço.
+Isso atualiza `public/galeria/galeria-data.js`, que alimenta os popups.
 
 ## ☁️ Deploy
 
-### GitHub Pages (recomendado para o site estático)
-As configurações do repositório devem usar **GitHub Actions** como fonte do Pages. Cada commit na `main` dispara o deploy automaticamente.
-
-### Vercel (para usar as funções de IA)
-Conecte o repositório ao Vercel e adicione a variável de ambiente `GEMINI_API_KEY`. As rotas de `/api/` funcionam nativamente. Nota: no GitHub Pages (estático) os endpoints `/api/*` não respondem — o frontend exibe uma mensagem de erro amigável nesses casos.
+O deploy é automático no **GitHub Pages** a cada push na branch `main`:
+`.github/workflows/deploy.yml` roda `python generate_gallery.py` e publica a pasta `public/`.
 
 ## 📁 Estrutura principal
 ```
-public/                → site publicado (servido na raiz)
-  index.html           → página inicial
-  login.html           → login administrativo
-  admin.html           → painel ERP (administrativo)
-  criartabela/         → tabela de preços com IA (chama /api/criartabela)
-  galeria/             → índice + páginas de categoria (geradas por generate_gallery.py)
-  database.js          → CRUD no Firestore
-api/                   → funções serverless (Vercel): diagnostico.js, criartabela.js
-generate_gallery.py    → gera as páginas HTML da galeria a partir das pastas de imagens
-server.js              → servidor local de desenvolvimento com live reload
+public/
+  index.html              → página inicial (portfólio, história, contato e popups)
+  galeria/
+    galeria-data.js       → manifesto gerado com serviços, categorias e imagens
+    <categorias>/         → imagens organizadas por categoria
+generate_gallery.py       → gera o manifesto de imagens a partir das pastas
+server.js                 → servidor local de desenvolvimento com live reload
+.github/workflows/        → deploy automático no GitHub Pages
 ```
 
 ---

@@ -2,11 +2,26 @@ const fs = require('fs');
 const fsPromises = fs.promises;
 const path = require('path');
 const http = require('http');
+const os = require('os');
 const { exec } = require('child_process');
 
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const PORT = parseInt(process.env.PORT || '3000', 10);
-const HOST = '127.0.0.1';
+// 0.0.0.0 permite acessar tanto por 127.0.0.1 (este computador) quanto pelo IP da rede local (celular)
+const HOST = process.env.HOST || '0.0.0.0';
+
+const getLocalIPv4 = () => {
+  const addresses = [];
+  const interfaces = os.networkInterfaces();
+  for (const name of Object.keys(interfaces)) {
+    for (const net of interfaces[name] || []) {
+      if (net.family === 'IPv4' && !net.internal && !net.address.startsWith('169.254.')) {
+        addresses.push({ name, address: net.address });
+      }
+    }
+  }
+  return addresses;
+};
 
 // ----- Live reload (Server-Sent Events, zero dependências) -----
 const clients = new Set();
@@ -49,7 +64,10 @@ const MIME = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
+  '.jfif': 'image/jpeg',
   '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.gif': 'image/gif',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2'
@@ -108,8 +126,8 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // ---- Menu de visualização e teste na raiz ----
-  if (url.pathname === '/') {
+  // ---- Menu de visualização e teste em /dev ----
+  if (url.pathname === '/dev' || url.pathname === '/dev/') {
     const pages = await listHtmlPages(PUBLIC_DIR);
     const itemsHtml = pages.map(p => {
       const href = p.rel === 'index.html' ? '/' : '/' + p.rel;
@@ -193,15 +211,16 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // ---- Endpoints de API não existem localmente (são funções serverless do Vercel) ----
-  if (url.pathname.startsWith('/api/')) {
-    res.writeHead(501, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ error: 'Backend indisponível em desenvolvimento local. As funções de API (/api/*) rodam no Vercel; as páginas funcionam normalmente.' }));
+  // ---- Servir ficheiros estáticos ----
+  let decodedPath;
+  try {
+    decodedPath = decodeURIComponent(url.pathname);
+  } catch (_) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('URL inválida');
     return;
   }
-
-  // ---- Servir ficheiros estáticos ----
-  let filePath = path.join(PUBLIC_DIR, url.pathname === '/' ? 'index.html' : url.pathname);
+  let filePath = path.join(PUBLIC_DIR, decodedPath === '/' ? 'index.html' : decodedPath);
   // Segurança: evita sair da pasta public
   const resolved = path.resolve(filePath);
   if (!resolved.startsWith(PUBLIC_DIR + path.sep) && resolved !== PUBLIC_DIR) {
@@ -229,12 +248,23 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`🚀 JM Elétrica — servidor de desenvolvimento em http://${HOST}:${PORT}`);
+  console.log(`🚀 JM Elétrica — servidor de desenvolvimento na porta ${PORT}`);
+  console.log(`🌐 Site (este computador): http://127.0.0.1:${PORT}/`);
+  console.log(`🧪 Menu de teste: http://127.0.0.1:${PORT}/dev`);
+  const lanAddresses = getLocalIPv4();
+  if (lanAddresses.length) {
+    console.log('📱 Acesso pelo celular na mesma rede Wi-Fi (use um destes IPs):');
+    lanAddresses.forEach(({ name, address }) => {
+      console.log(`   → http://${address}:${PORT}/  (${name})`);
+    });
+  } else {
+    console.log('⚠️ Nenhum IP de rede local encontrado.');
+  }
   console.log(`📂 Servindo: ${PUBLIC_DIR}`);
   console.log(`🔄 Live reload: ativo em todas as páginas de public/`);
   if (process.platform === 'win32') {
-    exec(`start http://${HOST}:${PORT}`, (_) => {});
+    exec(`start http://127.0.0.1:${PORT}`, (_) => {});
   } else {
-    exec(`open http://${HOST}:${PORT}`, (_) => {});
+    exec(`open http://127.0.0.1:${PORT}`, (_) => {});
   }
 });

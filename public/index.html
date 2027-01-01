@@ -3,130 +3,170 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JM Elétrica | Soluções Industriais e Residenciais</title>
-  
+  <title>JM Elétrica | Soluções Industriais e Residenciais em Rio Largo - AL</title>
+  <meta name="description" content="JM Elétrica — manutenção elétrica industrial e residencial em Rio Largo, AL. Quadros elétricos, automação, rebobinamento de motores, aluguel de máquinas e mais. Fale conosco pelo WhatsApp." />
+  <meta name="theme-color" content="#111827" />
+  <link rel="icon" type="image/png" href="galeria/logo.png" />
+  <meta property="og:title" content="JM Elétrica | Soluções Industriais e Residenciais" />
+  <meta property="og:description" content="Atendimento técnico completo em Rio Largo - AL: manutenção, montagem, instalação e automação. Confira nosso portfólio." />
+  <meta property="og:type" content="website" />
+
+  <script>document.documentElement.classList.add('js');</script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
   <!-- Feather Icons for UI -->
   <script src="https://unpkg.com/feather-icons"></script>
 
-  <!-- Lightbox2 for Image Viewer -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox-plus-jquery.min.js"></script>
-
-
   <style>
-    /* Custom styles for the project */
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #111827; /* bg-gray-900 */
-      color: #F3F4F6; /* text-gray-100 */
+      background-color: #111827; /* gray-900 */
+      color: #F3F4F6; /* gray-100 */
     }
     .text-glow {
       text-shadow: 0 0 8px rgba(250, 204, 21, 0.5), 0 0 20px rgba(250, 204, 21, 0.3);
     }
-    /* Animation for elements fading in on scroll */
-    .fade-in-section {
+    /* Animação de entrada ao rolar */
+    .js .fade-in-section {
       opacity: 0;
       transform: translateY(20px);
       transition: opacity 0.6s ease-out, transform 0.6s ease-out;
     }
-    .fade-in-section.is-visible {
+    .js .fade-in-section.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
     .service-card {
-        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-        cursor: pointer;
+      transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+      cursor: pointer;
     }
-    .service-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 10px 20px rgba(250, 204, 21, 0.1);
+    .service-card:hover,
+    .service-card:focus-visible {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(250, 204, 21, 0.12);
+      border-color: rgba(250, 204, 21, 0.45);
+      background-color: #1f2937;
+    }
+    .service-card:focus-visible {
+      outline: 2px solid #facc15;
+      outline-offset: 3px;
     }
     .service-card-image {
-        width: 100%;
-        height: 160px;
-        object-fit: contain;
-        background-color: #f9fafb;
-        border-radius: 0.5rem;
-        padding: 0.75rem;
-        margin-bottom: 1.25rem;
-    }
-    /* Styles for partner logos */
-    .logo-container {
-        height: 104px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .partner-logo {
-      transition: transform 0.3s ease-in-out;
-      max-height: 100%;
-      max-width: 100%;
+      width: 100%;
+      height: 170px;
       object-fit: contain;
+      background-color: #f8fafc;
+      border-radius: 0.75rem;
+      padding: 0.9rem;
     }
-    .partner-logo:hover {
-      transform: scale(1.1);
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
-    /* Lightbox Customizations */
-    .lightbox .lb-dataContainer {
-        background-color: #1f2937;
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    /* Modal / popup de imagens */
+    #gallery-modal {
+      overscroll-behavior: contain;
     }
-    .lightbox .lb-caption, .lightbox .lb-number {
-        color: #d1d5db;
+    #gallery-modal-image {
+      max-height: calc(100vh - 250px);
+      min-height: 120px;
     }
-    /* AI Diagnostic Tool Styles */
-    .loader {
-      border: 4px solid #f3f3f3;
-      border-top: 4px solid #facc15;
-      border-radius: 50%;
-      width: 40px;
-      height: 40px;
-      animation: spin 1s linear infinite;
+    .modal-nav-btn {
+      backdrop-filter: blur(6px);
     }
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    .modal-thumb {
+      flex: 0 0 auto;
+      overflow: hidden;
+      border-radius: 0.6rem;
+      border: 2px solid transparent;
+      background: #111827;
+      transition: border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+      opacity: 0.65;
+    }
+    .modal-thumb:hover { opacity: 1; transform: translateY(-2px); }
+    .modal-thumb.is-active {
+      border-color: #facc15;
+      opacity: 1;
+    }
+    .modal-thumb img {
+      height: 3.5rem;
+      width: 5rem;
+      object-fit: cover;
+      display: block;
+      background: #f8fafc;
+    }
+    @media (min-width: 640px) {
+      .modal-thumb img { height: 4.25rem; width: 6rem; }
+    }
+    .whatsapp-float {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .whatsapp-float:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 18px 40px rgba(34, 197, 94, 0.35);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade-in-section,
+      .service-card,
+      .whatsapp-float,
+      .modal-thumb {
+        transition: none !important;
+      }
+      .js .fade-in-section {
+        opacity: 1;
+        transform: none;
+      }
+      .partner-logo:hover,
+      .service-card:hover {
+        transform: none;
+      }
     }
   </style>
 </head>
-<body class="bg-gray-900 text-gray-100 font-sans">
+<body class="bg-gray-900 text-gray-100 font-sans antialiased">
 
   <!-- ======================================================= -->
   <!-- Header Section                                          -->
   <!-- ======================================================= -->
-  <header id="header" class="bg-gray-900/80 backdrop-blur-sm sticky top-0 z-50 border-b border-yellow-500/30">
+  <header id="header" class="bg-gray-900/90 backdrop-blur-md sticky top-0 z-40 border-b border-yellow-500/30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
-        
+
         <!-- Logo -->
         <div class="flex-shrink-0">
-          <a href="#" class="text-4xl font-bold text-yellow-400">
-            JM Elétrica
+          <a href="#" class="flex items-center gap-3 group" aria-label="JM Elétrica — início">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-yellow-400 text-gray-900 font-extrabold text-lg tracking-tight">JM</span>
+            <span class="flex flex-col leading-tight">
+              <span class="text-2xl font-bold text-yellow-400">JM Elétrica</span>
+              <span class="text-[10px] uppercase tracking-[0.22em] text-gray-400">Assistência Técnica</span>
+            </span>
           </a>
         </div>
-        
+
         <!-- Desktop Navigation -->
-        <nav class="hidden md:flex space-x-8">
+        <nav class="hidden md:flex items-center gap-8">
           <a href="#servicos" class="text-gray-300 hover:text-yellow-400 transition-colors duration-300 font-medium">Serviços</a>
           <a href="#historia" class="text-gray-300 hover:text-yellow-400 transition-colors duration-300 font-medium">Nossa História</a>
-          <a href="#diagnostico-ia" class="text-gray-300 hover:text-yellow-400 transition-colors duration-300 font-medium">Diagnóstico IA</a>
           <a href="#contato" class="text-gray-300 hover:text-yellow-400 transition-colors duration-300 font-medium">Contato</a>
-          <a href="login.html" title="Acesso Administrativo" class="text-gray-600 hover:text-yellow-400 transition-colors duration-300">
-                        <i data-feather="lock" class="h-5 w-5"></i>
-                    </a>
-         </nav>
+          <a href="https://wa.me/5582994267368?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20com%20a%20JM%20El%C3%A9trica." target="_blank" rel="noopener noreferrer" class="hidden lg:inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-4 py-2.5 text-sm font-semibold text-gray-900 hover:bg-yellow-300 transition">
+            <i data-feather="message-circle" class="h-4 w-4"></i>
+            Pedir orçamento
+          </a>
+        </nav>
 
         <!-- Mobile Menu Button -->
         <div class="md:hidden flex items-center">
-          <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
-            <span class="sr-only">Abrir menu</span>
+          <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
             <i data-feather="menu" class="h-6 w-6"></i>
           </button>
         </div>
@@ -134,12 +174,15 @@
     </div>
 
     <!-- Mobile Menu, hidden by default -->
-    <div id="mobile-menu" class="md:hidden hidden">
-      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+    <div id="mobile-menu" class="md:hidden hidden border-t border-gray-800">
+      <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3">
         <a href="#servicos" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700">Serviços</a>
         <a href="#historia" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700">Nossa História</a>
-        <a href="#diagnostico-ia" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700">Diagnóstico IA</a>
         <a href="#contato" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700">Contato</a>
+        <a href="https://wa.me/5582994267368?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20com%20a%20JM%20El%C3%A9trica." target="_blank" rel="noopener noreferrer" class="mt-2 flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-4 py-3 text-base font-semibold text-gray-900 hover:bg-yellow-300 transition">
+          <i data-feather="message-circle" class="h-5 w-5"></i>
+          Pedir orçamento no WhatsApp
+        </a>
       </div>
     </div>
   </header>
@@ -149,291 +192,344 @@
   <!-- ======================================================= -->
   <main>
     <!-- Hero Section -->
-    <section class="relative text-center py-24 sm:py-32 px-4 bg-gray-900">
-      <div class="absolute inset-0 bg-black/50"></div>
-      <div class="relative max-w-4xl mx-auto">
-        <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 text-glow">
-          Soluções Elétricas <span class="text-yellow-400">Industriais e Residenciais</span>
-        </h1>
-        <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10">
-          Atendimento técnico completo: manutenção, montagem, instalação e automação.
-        </p>
-        <a href="https://wa.me/5582994267368" target="_blank" class="bg-yellow-400 text-gray-900 px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-300 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-yellow-500/20">
-          Fale Conosco pelo WhatsApp
-        </a>
+    <section class="relative isolate overflow-hidden bg-gray-900">
+      <img src="galeria/fachada.jpeg" alt="Fachada da JM Elétrica em Rio Largo - AL" class="absolute inset-0 h-full w-full object-cover object-center opacity-40" fetchpriority="high" />
+      <div class="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-950/85 to-gray-950/35"></div>
+      <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-gray-800 to-transparent"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-36">
+        <div class="max-w-3xl">
+          <p class="inline-flex items-center gap-2 rounded-full border border-yellow-400/30 bg-gray-950/60 px-4 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-yellow-400 backdrop-blur-sm">
+            <span class="h-2 w-2 rounded-full bg-yellow-400"></span>
+            Rio Largo • Alagoas
+          </p>
+          <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight text-glow">
+            Soluções Elétricas <span class="text-yellow-400">Industriais e Residenciais</span>
+          </h1>
+          <p class="mt-6 text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed">
+            Atendimento técnico completo: manutenção, montagem, instalação e automação. Conheça nosso portfólio e fale com a gente pelo WhatsApp.
+          </p>
+          <div class="mt-10 flex flex-col sm:flex-row gap-4">
+            <a href="https://wa.me/5582994267368?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20com%20a%20JM%20El%C3%A9trica." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 rounded-lg bg-yellow-400 px-7 py-4 text-lg font-bold text-gray-900 hover:bg-yellow-300 transition-all duration-300 shadow-lg shadow-yellow-500/20">
+              <i data-feather="message-circle" class="h-6 w-6"></i>
+              Fale conosco pelo WhatsApp
+            </a>
+            <a href="#servicos" class="inline-flex items-center justify-center gap-3 rounded-lg border border-gray-600 bg-gray-950/50 px-7 py-4 text-lg font-semibold text-white hover:border-yellow-400 hover:text-yellow-400 transition-all duration-300 backdrop-blur-sm">
+              <i data-feather="image" class="h-5 w-5"></i>
+              Ver portfólio
+            </a>
+          </div>
+
+          <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl">
+            <div class="flex items-start gap-3 rounded-xl border border-gray-700/70 bg-gray-900/60 p-4 backdrop-blur-sm">
+              <i data-feather="wrench" class="h-5 w-5 flex-shrink-0 text-yellow-400"></i>
+              <span class="text-sm text-gray-300 leading-snug">Manutenção industrial e residencial</span>
+            </div>
+            <div class="flex items-start gap-3 rounded-xl border border-gray-700/70 bg-gray-900/60 p-4 backdrop-blur-sm">
+              <i data-feather="calendar" class="h-5 w-5 flex-shrink-0 text-yellow-400"></i>
+              <span class="text-sm text-gray-300 leading-snug">Aluguel de máquinas e ferramentas</span>
+            </div>
+            <div class="flex items-start gap-3 rounded-xl border border-gray-700/70 bg-gray-900/60 p-4 backdrop-blur-sm">
+              <i data-feather="clock" class="h-5 w-5 flex-shrink-0 text-yellow-400"></i>
+              <span class="text-sm text-gray-300 leading-snug">Orçamento rápido pelo WhatsApp</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Services Section with Grid -->
     <section id="servicos" class="py-20 sm:py-28 bg-gray-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center fade-in-section">
+        <div class="text-center fade-in-section max-w-3xl mx-auto">
+          <p class="text-sm uppercase tracking-[0.3em] text-yellow-400 mb-3">Portfólio</p>
           <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-4">Nossos Serviços</h2>
-          <p class="text-lg text-gray-400 max-w-3xl mx-auto">Explore todos os nossos serviços e categorias de equipamentos. Clique em qualquer um para ver exemplos do nosso trabalho.</p>
+          <p class="text-lg text-gray-400">Explore nossos serviços e categorias de equipamentos. Clique em qualquer card para abrir as fotos em um popup, sem sair da página.</p>
         </div>
 
-        <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 fade-in-section">
-          
+        <!-- 6 serviços -->
+        <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 fade-in-section" data-gallery-group="services">
+
           <!-- Serviço 1: Quadros e Instalações -->
-          <div class="h-full">
-            <a href="/galeria/fotos/Quadro elétrico .jpg" data-lightbox="servico-quadros" data-title="Montagem de Quadro Elétrico" class="block h-full">
-              <div class="service-card bg-gray-900 p-8 rounded-xl shadow-lg flex flex-col h-full">
-                <img src="/galeria/fotos/Quadro elétrico .jpg" alt="Quadro elétrico montado" class="service-card-image">
-                <i data-feather="tool" class="h-10 w-10 text-yellow-400 mb-4"></i>
-                <h3 class="text-xl font-bold text-white mb-3">Quadros e Instalações</h3>
-                <p class="text-gray-400 flex-grow">Montagem, modernização e manutenção de quadros de distribuição e infraestrutura elétrica.</p>
-                <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver Galeria →</span>
-              </div>
-            </a>
-            <div class="hidden">
-              <a href="/galeria/fotos/Quadro elétrico .webp" data-lightbox="servico-quadros" data-title="Quadro elétrico de comando"></a>
+          <button type="button" data-gallery="servico-quadros" class="service-card group bg-gray-900 p-7 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Quadros e Instalações">
+            <div class="relative mb-5">
+              <img src="galeria/quadro1.jpeg" alt="Quadro elétrico montado" loading="lazy" decoding="async" class="service-card-image" />
+              <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
             </div>
-          </div>
+            <i data-feather="tool" class="h-9 w-9 text-yellow-400 mb-3"></i>
+            <span class="block text-xl font-bold text-white mb-2">Quadros e Instalações</span>
+            <span class="block text-gray-400 flex-grow text-sm sm:text-base leading-relaxed">Montagem, modernização e manutenção de quadros de distribuição e infraestrutura elétrica.</span>
+            <span class="mt-5 inline-flex items-center gap-2 text-yellow-400 font-semibold">
+              Ver galeria
+              <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+            </span>
+          </button>
 
           <!-- Serviço 2: Automação e Pontes Rolantes -->
-          <div class="h-full">
-            <a href="/galeria/fotos/ponte rolante.jpg" data-lightbox="servico-automacao" data-title="Manutenção em Ponte Rolante">
-              <div class="service-card bg-gray-900 p-8 rounded-xl shadow-lg flex flex-col h-full">
-                <img src="/galeria/fotos/ponte rolante.jpg" alt="Ponte rolante industrial" class="service-card-image">
-                <i data-feather="cpu" class="h-10 w-10 text-yellow-400 mb-4"></i>
-                <h3 class="text-xl font-bold text-white mb-3">Automação e Pontes Rolantes</h3>
-                <p class="text-gray-400 flex-grow">Manutenção completa em pontes rolantes, reparo e configuração de inversores e IHMs.</p>
-                <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver Galeria →</span>
-              </div>
-            </a>
-            <div class="hidden">
-              <a href="/galeria/fotos/ponte-rolante.jpg" data-lightbox="servico-automacao" data-title="Ponte rolante industrial"></a>
-              <a href="/galeria/fotos/ihm1.jpg" data-lightbox="servico-automacao" data-title="Operação de IHM em painel industrial"></a>
-              <a href="/galeria/fotos/ihm.jpg" data-lightbox="servico-automacao" data-title="IHM para automação industrial"></a>
-              <a href="/galeria/fotos/inversor.jpg" data-lightbox="servico-automacao" data-title="Inversor de frequência"></a>
-              <a href="/galeria/fotos/softstarter.jpg" data-lightbox="servico-automacao" data-title="Soft starter industrial"></a>
-              <a href="/galeria/fotos/o-que-e-IHM-1033585605.jpg" data-lightbox="servico-automacao" data-title="Configuração de IHM"></a>
+          <button type="button" data-gallery="servico-automacao" class="service-card group bg-gray-900 p-7 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Automação e Pontes Rolantes">
+            <div class="relative mb-5">
+              <img src="galeria/fotos/ponte%20rolante.jpg" alt="Ponte rolante industrial" loading="lazy" decoding="async" class="service-card-image" />
+              <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
             </div>
-          </div>
+            <i data-feather="cpu" class="h-9 w-9 text-yellow-400 mb-3"></i>
+            <span class="block text-xl font-bold text-white mb-2">Automação e Pontes Rolantes</span>
+            <span class="block text-gray-400 flex-grow text-sm sm:text-base leading-relaxed">Manutenção completa em pontes rolantes, reparo e configuração de inversores e IHMs.</span>
+            <span class="mt-5 inline-flex items-center gap-2 text-yellow-400 font-semibold">
+              Ver galeria
+              <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+            </span>
+          </button>
 
           <!-- Serviço 3: Rebobinamento de Motores -->
-          <div class="h-full">
-            <a href="/galeria/fotos/Motores.jpeg" data-lightbox="servico-motores" data-title="Motor Elétrico Rebobinado">
-              <div class="service-card bg-gray-900 p-8 rounded-xl shadow-lg flex flex-col h-full">
-                <img src="/galeria/fotos/Motores.jpeg" alt="Motor elétrico para rebobinamento" class="service-card-image">
-                <i data-feather="refresh-cw" class="h-10 w-10 text-yellow-400 mb-4"></i>
-                <h3 class="text-xl font-bold text-white mb-3">Rebobinamento de Motores</h3>
-                <p class="text-gray-400 flex-grow">Serviço especializado de rebobinamento para todos os tipos de motores elétricos.</p>
-                <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver Galeria →</span>
-              </div>
-            </a>
-            <div class="hidden">
-              <a href="/galeria/fotos/motores.jpg" data-lightbox="servico-motores" data-title="Conjunto de motores para rebobinamento"></a>
-              <a href="/galeria/fotos/Motor .png" data-lightbox="servico-motores" data-title="Motor elétrico"></a>
-              <a href="/galeria/fotos/Motor  2.png" data-lightbox="servico-motores" data-title="Motor elétrico para manutenção"></a>
+          <button type="button" data-gallery="servico-motores" class="service-card group bg-gray-900 p-7 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Rebobinamento de Motores">
+            <div class="relative mb-5">
+              <img src="galeria/motor.jpeg" alt="Motor elétrico em manutenção" loading="lazy" decoding="async" class="service-card-image" />
+              <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
             </div>
-          </div>
+            <i data-feather="refresh-cw" class="h-9 w-9 text-yellow-400 mb-3"></i>
+            <span class="block text-xl font-bold text-white mb-2">Rebobinamento de Motores</span>
+            <span class="block text-gray-400 flex-grow text-sm sm:text-base leading-relaxed">Serviço especializado de rebobinamento para todos os tipos de motores elétricos.</span>
+            <span class="mt-5 inline-flex items-center gap-2 text-yellow-400 font-semibold">
+              Ver galeria
+              <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+            </span>
+          </button>
 
           <!-- Serviço 4: Aluguel de Máquinas -->
-          <div class="h-full">
-            <a href="/galeria/fotos/maquina de solda start.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Máquina de Solda">
-              <div class="service-card bg-gray-900 p-8 rounded-xl shadow-lg flex flex-col h-full">
-                <img src="/galeria/fotos/maquina de solda start.jpg" alt="Máquina de solda para aluguel" class="service-card-image">
-                <i data-feather="calendar" class="h-10 w-10 text-yellow-400 mb-4"></i>
-                <h3 class="text-xl font-bold text-white mb-3">Aluguel de Máquinas</h3>
-                <p class="text-gray-400 flex-grow">Oferecemos: Máquina de solda, marteletes (3kg e 15kg), furadeira, serra mármore, lixadeira, compressor, soprador térmico, repuxadeira e plaina.</p>
-                <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver Equipamentos →</span>
-              </div>
-            </a>
-            <div class="hidden">
-              <a href="/galeria/fotos/martelete makita.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Martelete"></a>
-              <a href="/galeria/fotos/Parafusadeira e Furadeira de Impacto DEWALT___.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Furadeira de Impacto"></a>
-              <a href="/galeria/fotos/Parafusadeira Furadeira Sem Fio 48 2 Baterias 340w C_brocas Preto 127_220v.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Parafusadeira e Furadeira sem Fio"></a>
-              <a href="/galeria/fotos/serram marmore.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Serra Mármore"></a>
-              <a href="/galeria/fotos/Lixadeira Orbital a Preços Imperdíveis _ Palácio das Ferramentas.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Lixadeira"></a>
-              <a href="/galeria/fotos/politriz.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Politriz"></a>
-              <a href="/galeria/fotos/compressordw.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Compressor de Ar"></a>
-              <a href="/galeria/fotos/Compressor chiap.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Compressor de Ar Chiaperini"></a>
-              <a href="/galeria/fotos/compressor vonder.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Compressor de Ar Vonder"></a>
-              <a href="/galeria/fotos/soprador dw.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Soprador Térmico"></a>
-              <a href="/galeria/fotos/Soprador Termico Pistola Ar Quente Profissional 220v Vonder.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Soprador Térmico Vonder"></a>
-              <a href="/galeria/fotos/Soprador Térmico 1800w Hg6030k Makita.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Soprador Térmico Makita"></a>
-              <a href="/galeria/fotos/Repuxadeira De Lataria Elétrica Spotcar 840e 220v V8 Brasil.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Repuxadeira"></a>
-              <a href="/galeria/fotos/spotterV8.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Spotter V8"></a>
-              <a href="/galeria/fotos/Plaina-Eletrica-750W-Stanley-STPP7502-2-891396142.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Plaina"></a>
-              <a href="/galeria/fotos/Plaina-Eletrica-26mm-220V-710W-bosch-gho2682d1-3385387456.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Plaina Bosch"></a>
-              <a href="/galeria/fotos/plaina_eletrica_82mm_620w_kp0800_makita_220v_49_1_8e5bf3727a5b7761fb95f42f31699d12-2542757852.jpg" data-lightbox="servico-aluguel" data-title="Aluguel de Plaina Makita"></a>
+          <button type="button" data-gallery="servico-aluguel" class="service-card group bg-gray-900 p-7 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Aluguel de Máquinas">
+            <div class="relative mb-5">
+              <img src="galeria/fotos/maquina%20de%20solda%20start.jpg" alt="Máquina de solda para aluguel" loading="lazy" decoding="async" class="service-card-image" />
+              <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
             </div>
-          </div>
+            <i data-feather="calendar" class="h-9 w-9 text-yellow-400 mb-3"></i>
+            <span class="block text-xl font-bold text-white mb-2">Aluguel de Máquinas</span>
+            <span class="block text-gray-400 flex-grow text-sm sm:text-base leading-relaxed">Oferecemos: Máquina de solda, marteletes (3kg e 15kg), furadeira, serra mármore, lixadeira, compressor, soprador térmico, repuxadeira e plaina.</span>
+            <span class="mt-5 inline-flex items-center gap-2 text-yellow-400 font-semibold">
+              Ver equipamentos
+              <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+            </span>
+          </button>
 
           <!-- Serviço 5: Manutenção de Carregadores -->
-          <div class="h-full">
-            <a href="/galeria/fotos/carregadorBateria1.jpg" data-lightbox="servico-carregadores" data-title="Manutenção em Carregador de Baterias">
-              <div class="service-card bg-gray-900 p-8 rounded-xl shadow-lg flex flex-col h-full">
-                <img src="/galeria/fotos/carregadorBateria1.jpg" alt="Carregador de baterias" class="service-card-image">
-                <i data-feather="battery-charging" class="h-10 w-10 text-yellow-400 mb-4"></i>
-                <h3 class="text-xl font-bold text-white mb-3">Manutenção de Carregadores</h3>
-                <p class="text-gray-400 flex-grow">Reparo e manutenção em carregadores de bateria de todos os modelos.</p>
-                <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver Galeria →</span>
-              </div>
-            </a>
-            <div class="hidden">
-              <a href="/galeria/fotos/carregadorBateria2.jpg" data-lightbox="servico-carregadores" data-title="Carregador de Baterias Vonder"></a>
+          <button type="button" data-gallery="servico-carregadores" class="service-card group bg-gray-900 p-7 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Manutenção de Carregadores">
+            <div class="relative mb-5">
+              <img src="galeria/fotos/carregadorBateria1.jpg" alt="Carregador de baterias" loading="lazy" decoding="async" class="service-card-image" />
+              <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
             </div>
-          </div>
+            <i data-feather="battery-charging" class="h-9 w-9 text-yellow-400 mb-3"></i>
+            <span class="block text-xl font-bold text-white mb-2">Manutenção de Carregadores</span>
+            <span class="block text-gray-400 flex-grow text-sm sm:text-base leading-relaxed">Reparo e manutenção em carregadores de bateria de todos os modelos.</span>
+            <span class="mt-5 inline-flex items-center gap-2 text-yellow-400 font-semibold">
+              Ver galeria
+              <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+            </span>
+          </button>
 
           <!-- Serviço 6: Equipamentos e Geradores -->
-          <div class="h-full">
-            <a href="/galeria/fotos/maquina de sodla esab.jpg" data-lightbox="servico-equipamentos" data-title="Manutenção em Máquina de Solda">
-              <div class="service-card bg-gray-900 p-8 rounded-xl shadow-lg flex flex-col h-full">
-                <img src="/galeria/fotos/maquina de sodla esab.jpg" alt="Máquina de solda para manutenção" class="service-card-image">
-                <i data-feather="zap" class="h-10 w-10 text-yellow-400 mb-4"></i>
-                <h3 class="text-xl font-bold text-white mb-3">Equipamentos e Geradores</h3>
-                <p class="text-gray-400 flex-grow">Manutenção em máquinas de solda, compressores de ar e sistemas elétricos de geradores.</p>
-                <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver Galeria →</span>
+          <button type="button" data-gallery="servico-equipamentos" class="service-card group bg-gray-900 p-7 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Equipamentos e Geradores">
+            <div class="relative mb-5">
+              <img src="galeria/fotos/maquina%20de%20sodla%20esab.jpg" alt="Máquina de solda para manutenção" loading="lazy" decoding="async" class="service-card-image" />
+              <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
+            </div>
+            <i data-feather="zap" class="h-9 w-9 text-yellow-400 mb-3"></i>
+            <span class="block text-xl font-bold text-white mb-2">Equipamentos e Geradores</span>
+            <span class="block text-gray-400 flex-grow text-sm sm:text-base leading-relaxed">Manutenção em máquinas de solda, compressores de ar e sistemas elétricos de geradores.</span>
+            <span class="mt-5 inline-flex items-center gap-2 text-yellow-400 font-semibold">
+              Ver galeria
+              <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+            </span>
+          </button>
+        </div>
+
+        <!-- Categorias do acervo -->
+        <div class="mt-24 fade-in-section">
+          <div class="text-center max-w-3xl mx-auto">
+            <p class="text-sm uppercase tracking-[0.3em] text-yellow-400 mb-3">Acervo</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-4">Equipamentos e Categorias</h2>
+            <p class="text-lg text-gray-400">Máquinas, ferramentas e equipamentos que já passaram pelas nossas mãos. Clique para abrir as fotos em um popup.</p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" data-gallery-group="categories">
+
+            <!-- Categoria: Compressores -->
+            <button type="button" data-gallery="compressores" class="service-card group bg-gray-900 p-6 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Compressores">
+              <div class="relative mb-4">
+                <img src="galeria/compressores/Motocompressor%20de%20Ar%20vonder.webp" alt="Compressores" loading="lazy" decoding="async" class="service-card-image" />
+                <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
               </div>
-            </a>
-             <div class="hidden">
-              <a href="/galeria/fotos/maquina de solda lunus.jpg" data-lightbox="servico-equipamentos" data-title="Manutenção em Máquina de Solda Lynus"></a>
-              <a href="/galeria/fotos/Máquina balmer .png" data-lightbox="servico-equipamentos" data-title="Manutenção em Máquina de Solda Balmer"></a>
-              <a href="/galeria/fotos/Maquina Inversora de Solda Flama 161 MMATIG 160A Bivolt Automatico BOXER-99486.jpg" data-lightbox="servico-equipamentos" data-title="Manutenção em Inversora de Solda Boxer"></a>
-              <a href="/galeria/fotos/Máquina de Solda Inversora COMBAT 130A 220V MMA TIG Lift Compacta - V8 Brasil.jpg" data-lightbox="servico-equipamentos" data-title="Manutenção em Inversora de Solda V8 Brasil"></a>
-              <a href="/galeria/fotos/compressordw.jpg" data-lightbox="servico-equipamentos" data-title="Manutenção em Compressor de Ar"></a>
-              <a href="/galeria/fotos/Gerador  2.png" data-lightbox="servico-equipamentos" data-title="Manutenção em Gerador de Energia"></a>
-              <a href="/galeria/fotos/gerador.jpg" data-lightbox="servico-equipamentos" data-title="Manutenção em Gerador de Energia"></a>
-              <a href="/galeria/fotos/gerador.png" data-lightbox="servico-equipamentos" data-title="Manutenção em Gerador de Energia"></a>
-            </div>
-          </div>
+              <i data-feather="cloud" class="h-7 w-7 text-yellow-400 mb-2"></i>
+              <span class="block text-lg font-bold text-white mb-2">Compressores</span>
+              <span class="block text-gray-400 flex-grow text-sm leading-relaxed">Manutenção e aluguel de compressores industriais e equipamentos de ar comprimido.</span>
+              <span class="mt-4 inline-flex items-center gap-2 text-yellow-400 font-semibold text-sm">
+                Ver categoria
+                <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+              </span>
+            </button>
 
-          <!-- Categoria: Compressores -->
-          <a href="/galeria/compressores/" class="service-card bg-gray-900 p-8 rounded-xl shadow-lg hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/compressores/Motocompressor de Ar vonder.webp" alt="Compressores" class="service-card-image">
-            <i data-feather="cloud" class="h-10 w-10 text-yellow-400 mb-4"></i>
-            <h3 class="text-xl font-bold text-white mb-3">Compressores</h3>
-            <p class="text-gray-400 flex-grow">Manutenção e aluguel de compressores industriais e equipamentos de ar comprimido.</p>
-            <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver categoria →</span>
-          </a>
+            <!-- Categoria: Esmerilhadeiras -->
+            <button type="button" data-gallery="esmerilhadeira" class="service-card group bg-gray-900 p-6 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Esmerilhadeiras">
+              <div class="relative mb-4">
+                <img src="galeria/esmerilhadeira/dewalt.jpg" alt="Esmerilhadeira" loading="lazy" decoding="async" class="service-card-image" />
+                <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
+              </div>
+              <i data-feather="scissors" class="h-7 w-7 text-yellow-400 mb-2"></i>
+              <span class="block text-lg font-bold text-white mb-2">Esmerilhadeiras</span>
+              <span class="block text-gray-400 flex-grow text-sm leading-relaxed">Ferramentas para corte e acabamento em metal com modelos Bosch, Makita, Dewalt e Wesco.</span>
+              <span class="mt-4 inline-flex items-center gap-2 text-yellow-400 font-semibold text-sm">
+                Ver categoria
+                <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+              </span>
+            </button>
 
-          <!-- Categoria: Esmerilhadeiras -->
-          <a href="/galeria/esmerilhadeira/" class="service-card bg-gray-900 p-8 rounded-xl shadow-lg hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/esmerilhadeira/dewalt.jpg" alt="Esmerilhadeira" class="service-card-image">
-            <i data-feather="scissors" class="h-10 w-10 text-yellow-400 mb-4"></i>
-            <h3 class="text-xl font-bold text-white mb-3">Esmerilhadeiras</h3>
-            <p class="text-gray-400 flex-grow">Ferramentas para corte e acabamento em metal com modelos Bosch, Makita, Dewalt e Wesco.</p>
-            <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver categoria →</span>
-          </a>
+            <!-- Categoria: Extrusoras -->
+            <button type="button" data-gallery="extrusoras" class="service-card group bg-gray-900 p-6 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Extrusoras">
+              <div class="relative mb-4">
+                <img src="galeria/extrusoras/maquina%20extrusora%20solda%20plastico%20weldplast%20s4.jpg" alt="Extrusoras" loading="lazy" decoding="async" class="service-card-image" />
+                <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
+              </div>
+              <i data-feather="cpu" class="h-7 w-7 text-yellow-400 mb-2"></i>
+              <span class="block text-lg font-bold text-white mb-2">Extrusoras</span>
+              <span class="block text-gray-400 flex-grow text-sm leading-relaxed">Projetos e serviços com extrusoras de solda plástica para indústria e reparos.</span>
+              <span class="mt-4 inline-flex items-center gap-2 text-yellow-400 font-semibold text-sm">
+                Ver categoria
+                <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+              </span>
+            </button>
 
-          <!-- Categoria: Extrusoras -->
-          <a href="/galeria/extrusoras/" class="service-card bg-gray-900 p-8 rounded-xl shadow-lg hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/extrusoras/maquina extrusora solda plastico weldplast s4.jpg" alt="Extrusoras" class="service-card-image">
-            <i data-feather="cpu" class="h-10 w-10 text-yellow-400 mb-4"></i>
-            <h3 class="text-xl font-bold text-white mb-3">Extrusoras</h3>
-            <p class="text-gray-400 flex-grow">Projetos e serviços com extrusoras de solda plástica para indústria e reparos.</p>
-            <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver categoria →</span>
-          </a>
+            <!-- Categoria: Geradores -->
+            <button type="button" data-gallery="geradores" class="service-card group bg-gray-900 p-6 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Geradores">
+              <div class="relative mb-4">
+                <img src="galeria/geradores/geradores%20de%20energia%20cat.jfif" alt="Geradores" loading="lazy" decoding="async" class="service-card-image" />
+                <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
+              </div>
+              <i data-feather="battery" class="h-7 w-7 text-yellow-400 mb-2"></i>
+              <span class="block text-lg font-bold text-white mb-2">Geradores</span>
+              <span class="block text-gray-400 flex-grow text-sm leading-relaxed">Soluções para geradores de energia, manutenção e assistência técnica.</span>
+              <span class="mt-4 inline-flex items-center gap-2 text-yellow-400 font-semibold text-sm">
+                Ver categoria
+                <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+              </span>
+            </button>
 
-          <!-- Categoria: Geradores -->
-          <a href="/galeria/geradores/" class="service-card bg-gray-900 p-8 rounded-xl shadow-lg hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/geradores/geradores de energia cat.jfif" alt="Geradores" class="service-card-image">
-            <i data-feather="battery" class="h-10 w-10 text-yellow-400 mb-4"></i>
-            <h3 class="text-xl font-bold text-white mb-3">Geradores</h3>
-            <p class="text-gray-400 flex-grow">Soluções para geradores de energia, manutenção e assistência técnica.</p>
-            <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver categoria →</span>
-          </a>
+            <!-- Categoria: Lixadeiras -->
+            <button type="button" data-gallery="lixadeira" class="service-card group bg-gray-900 p-6 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Lixadeiras">
+              <div class="relative mb-4">
+                <img src="galeria/lixadeira/lixadeira-dewalt.webp" alt="Lixadeiras" loading="lazy" decoding="async" class="service-card-image" />
+                <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
+              </div>
+              <i data-feather="award" class="h-7 w-7 text-yellow-400 mb-2"></i>
+              <span class="block text-lg font-bold text-white mb-2">Lixadeiras</span>
+              <span class="block text-gray-400 flex-grow text-sm leading-relaxed">Trabalho com lixadeiras orbitais, de parede e demais ferramentas de acabamento.</span>
+              <span class="mt-4 inline-flex items-center gap-2 text-yellow-400 font-semibold text-sm">
+                Ver categoria
+                <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+              </span>
+            </button>
 
-          <!-- Categoria: Lixadeiras -->
-          <a href="/galeria/lixadeira/" class="service-card bg-gray-900 p-8 rounded-xl shadow-lg hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/lixadeira/lixadeira-dewalt.webp" alt="Lixadeiras" class="service-card-image">
-            <i data-feather="award" class="h-10 w-10 text-yellow-400 mb-4"></i>
-            <h3 class="text-xl font-bold text-white mb-3">Lixadeiras</h3>
-            <p class="text-gray-400 flex-grow">Trabalho com lixadeiras orbitais, de parede e demais ferramentas de acabamento.</p>
-            <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver categoria →</span>
-          </a>
+            <!-- Categoria: Parafusadeiras -->
+            <button type="button" data-gallery="parafusadeira" class="service-card group bg-gray-900 p-6 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Parafusadeiras">
+              <div class="relative mb-4">
+                <img src="galeria/parafusadeira/MAKITA.jpg" alt="Parafusadeiras" loading="lazy" decoding="async" class="service-card-image" />
+                <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
+              </div>
+              <i data-feather="tool" class="h-7 w-7 text-yellow-400 mb-2"></i>
+              <span class="block text-lg font-bold text-white mb-2">Parafusadeiras</span>
+              <span class="block text-gray-400 flex-grow text-sm leading-relaxed">Parafusadeiras, furadeiras e ferramentas elétricas para montagem e reparos.</span>
+              <span class="mt-4 inline-flex items-center gap-2 text-yellow-400 font-semibold text-sm">
+                Ver categoria
+                <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+              </span>
+            </button>
 
-          <!-- Categoria: Parafusadeiras -->
-          <a href="/galeria/parafusadeira/" class="service-card bg-gray-900 p-8 rounded-xl shadow-lg hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/parafusadeira/MAKITA.jpg" alt="Parafusadeiras" class="service-card-image">
-            <i data-feather="tool" class="h-10 w-10 text-yellow-400 mb-4"></i>
-            <h3 class="text-xl font-bold text-white mb-3">Parafusadeiras</h3>
-            <p class="text-gray-400 flex-grow">Parafusadeiras, furadeiras e ferramentas elétricas para montagem e reparos.</p>
-            <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver categoria →</span>
-          </a>
+            <!-- Categoria: Máquinas de Solda -->
+            <button type="button" data-gallery="maquinas de solda diversas marcas e modelos" class="service-card group bg-gray-900 p-6 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Máquinas de Solda">
+              <div class="relative mb-4">
+                <img src="galeria/maquinas%20de%20solda%20diversas%20marcas%20e%20modelos/esab%20mig-mag%20277x.webp" alt="Máquinas de Solda" loading="lazy" decoding="async" class="service-card-image" />
+                <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
+              </div>
+              <i data-feather="zap" class="h-7 w-7 text-yellow-400 mb-2"></i>
+              <span class="block text-lg font-bold text-white mb-2">Máquinas de Solda</span>
+              <span class="block text-gray-400 flex-grow text-sm leading-relaxed">Galeria de máquinas de solda variadas com imagens por marca e modelo.</span>
+              <span class="mt-4 inline-flex items-center gap-2 text-yellow-400 font-semibold text-sm">
+                Ver categoria
+                <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+              </span>
+            </button>
 
-          <!-- Categoria: Máquinas de Solda -->
-          <a href="/galeria/maquinas de solda diversas marcas e modelos/" class="service-card bg-gray-900 p-8 rounded-xl shadow-lg hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/maquinas de solda diversas marcas e modelos/esab mig-mag 277x.webp" alt="Máquinas de Solda" class="service-card-image">
-            <i data-feather="zap" class="h-10 w-10 text-yellow-400 mb-4"></i>
-            <h3 class="text-xl font-bold text-white mb-3">Máquinas de Solda</h3>
-            <p class="text-gray-400 flex-grow">Galeria de máquinas de solda variadas com imagens por marca e modelo.</p>
-            <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver categoria →</span>
-          </a>
+            <!-- Categoria: Marteletes -->
+            <button type="button" data-gallery="marteletes variados" class="service-card group bg-gray-900 p-6 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Marteletes">
+              <div class="relative mb-4">
+                <img src="galeria/marteletes%20variados/dewalt-%20grande.webp" alt="Marteletes" loading="lazy" decoding="async" class="service-card-image" />
+                <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
+              </div>
+              <i data-feather="hammer" class="h-7 w-7 text-yellow-400 mb-2"></i>
+              <span class="block text-lg font-bold text-white mb-2">Marteletes</span>
+              <span class="block text-gray-400 flex-grow text-sm leading-relaxed">Marteletes elétricos e acessórios para trabalhos pesados em diversos modelos.</span>
+              <span class="mt-4 inline-flex items-center gap-2 text-yellow-400 font-semibold text-sm">
+                Ver categoria
+                <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+              </span>
+            </button>
 
-          <!-- Categoria: Marteletes -->
-          <a href="/galeria/marteletes variados/" class="service-card bg-gray-900 p-8 rounded-xl shadow-lg hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/marteletes variados/dewalt- grande.webp" alt="Marteletes" class="service-card-image">
-            <i data-feather="hammer" class="h-10 w-10 text-yellow-400 mb-4"></i>
-            <h3 class="text-xl font-bold text-white mb-3">Marteletes</h3>
-            <p class="text-gray-400 flex-grow">Marteletes elétricos e acessórios para trabalhos pesados em diversos modelos.</p>
-            <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver categoria →</span>
-          </a>
+            <!-- Categoria: Motores -->
+            <button type="button" data-gallery="motores" class="service-card group bg-gray-900 p-6 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Motores">
+              <div class="relative mb-4">
+                <img src="galeria/motores/MOTOR%207%20CV.webp" alt="Motores" loading="lazy" decoding="async" class="service-card-image" />
+                <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
+              </div>
+              <i data-feather="refresh-cw" class="h-7 w-7 text-yellow-400 mb-2"></i>
+              <span class="block text-lg font-bold text-white mb-2">Motores</span>
+              <span class="block text-gray-400 flex-grow text-sm leading-relaxed">Motores elétricos e peças para rebobinamento e manutenção industrial.</span>
+              <span class="mt-4 inline-flex items-center gap-2 text-yellow-400 font-semibold text-sm">
+                Ver categoria
+                <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+              </span>
+            </button>
 
-          <!-- Categoria: Motores -->
-          <a href="/galeria/motores/" class="service-card bg-gray-900 p-8 rounded-xl shadow-lg hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/motores/MOTOR 7 CV.webp" alt="Motores" class="service-card-image">
-            <i data-feather="refresh-cw" class="h-10 w-10 text-yellow-400 mb-4"></i>
-            <h3 class="text-xl font-bold text-white mb-3">Motores</h3>
-            <p class="text-gray-400 flex-grow">Motores elétricos e peças para rebobinamento e manutenção industrial.</p>
-            <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver categoria →</span>
-          </a>
+            <!-- Categoria: Politrizes -->
+            <button type="button" data-gallery="politrz" class="service-card group bg-gray-900 p-6 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Politrizes">
+              <div class="relative mb-4">
+                <img src="galeria/politrz/stanley.webp" alt="Politrizes" loading="lazy" decoding="async" class="service-card-image" />
+                <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
+              </div>
+              <i data-feather="circle" class="h-7 w-7 text-yellow-400 mb-2"></i>
+              <span class="block text-lg font-bold text-white mb-2">Politrizes</span>
+              <span class="block text-gray-400 flex-grow text-sm leading-relaxed">Politrizes para polimento e acabamento em metais e superfícies diversas.</span>
+              <span class="mt-4 inline-flex items-center gap-2 text-yellow-400 font-semibold text-sm">
+                Ver categoria
+                <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+              </span>
+            </button>
 
-          <!-- Categoria: Politrizes -->
-          <a href="/galeria/politrz/" class="service-card bg-gray-900 p-8 rounded-xl shadow-lg hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/politrz/stanley.webp" alt="Politrizes" class="service-card-image">
-            <i data-feather="circle" class="h-10 w-10 text-yellow-400 mb-4"></i>
-            <h3 class="text-xl font-bold text-white mb-3">Politrizes</h3>
-            <p class="text-gray-400 flex-grow">Politrizes para polimento e acabamento em metais e superfícies diversas.</p>
-            <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver categoria →</span>
-          </a>
+            <!-- Categoria: Repuxadeiras -->
+            <button type="button" data-gallery="repuxadeira" class="service-card group bg-gray-900 p-6 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Repuxadeiras">
+              <div class="relative mb-4">
+                <img src="galeria/repuxadeira/repuxadeira%20v8.jpg" alt="Repuxadeiras" loading="lazy" decoding="async" class="service-card-image" />
+                <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
+              </div>
+              <i data-feather="corner-up-left" class="h-7 w-7 text-yellow-400 mb-2"></i>
+              <span class="block text-lg font-bold text-white mb-2">Repuxadeiras</span>
+              <span class="block text-gray-400 flex-grow text-sm leading-relaxed">Repuxadeiras e spotters para funilaria e chaparias com tecnologia avançada.</span>
+              <span class="mt-4 inline-flex items-center gap-2 text-yellow-400 font-semibold text-sm">
+                Ver categoria
+                <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+              </span>
+            </button>
 
-          <!-- Categoria: Repuxadeiras -->
-          <a href="/galeria/repuxadeira/" class="service-card bg-gray-900 p-8 rounded-xl shadow-lg hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/repuxadeira/repuxadeira v8.jpg" alt="Repuxadeiras" class="service-card-image">
-            <i data-feather="corner-up-left" class="h-10 w-10 text-yellow-400 mb-4"></i>
-            <h3 class="text-xl font-bold text-white mb-3">Repuxadeiras</h3>
-            <p class="text-gray-400 flex-grow">Repuxadeiras e spotters para funilaria e chaparias com tecnologia avançada.</p>
-            <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver categoria →</span>
-          </a>
-
-          <!-- Categoria: Serra Mármore -->
-          <a href="/galeria/serra marmore/" class="service-card bg-gray-900 p-8 rounded-xl shadow-lg hover:bg-gray-800 transition-colors duration-300">
-            <img src="/galeria/serra marmore/makita.jpg" alt="Serra Mármore" class="service-card-image">
-            <i data-feather="rotate-cw" class="h-10 w-10 text-yellow-400 mb-4"></i>
-            <h3 class="text-xl font-bold text-white mb-3">Serra Mármore</h3>
-            <p class="text-gray-400 flex-grow">Fotos e serviços com serras mármore para cortes em pedra e concreto.</p>
-            <span class="text-yellow-400 font-semibold mt-4 inline-block">Ver categoria →</span>
-          </a>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- AI Diagnostic Tool Section -->
-    <section id="diagnostico-ia" class="py-20 sm:py-28 bg-gray-800">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center fade-in-section">
-          <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-4">Diagnóstico por IA</h2>
-          <p class="text-lg text-gray-400 max-w-3xl mx-auto">Descreva o problema e receba uma análise preliminar com possível serviço recomendado.</p>
-        </div>
-
-        <div class="mt-12 grid gap-8 lg:grid-cols-[1.5fr_1fr] fade-in-section">
-          <div class="bg-gray-900 p-8 rounded-3xl border border-yellow-500/20 shadow-lg">
-            <label for="problem-input" class="block text-sm font-semibold text-gray-300 mb-3">Descreva o problema</label>
-            <textarea id="problem-input" rows="6" class="w-full rounded-2xl border border-gray-700 bg-gray-950/70 px-4 py-4 text-gray-100 placeholder-gray-500 focus:ring-2 focus:ring-yellow-400 focus:outline-none" placeholder="Ex: máquina de solda não liga, motor faz barulho ou quadro desarma repetidamente"></textarea>
-            <button id="analyze-button" class="mt-6 w-full inline-flex justify-center items-center gap-3 rounded-2xl bg-yellow-400 px-6 py-4 text-lg font-semibold text-gray-900 transition hover:bg-yellow-300">Analisar Problema</button>
-          </div>
-
-          <div class="bg-gray-900 p-8 rounded-3xl border border-yellow-500/20 shadow-lg">
-            <h3 class="text-xl font-bold text-yellow-400 mb-4">Resultado do Diagnóstico</h3>
-            <div id="ai-result" class="space-y-4 hidden">
-              <div id="loader" class="mx-auto loader hidden"></div>
-              <div id="result-content" class="bg-gray-800 p-6 rounded-xl text-gray-200"></div>
-            </div>
-            <p id="ai-placeholder" class="text-gray-400">Depois de enviar o problema, você verá aqui uma análise preliminar com possíveis causas e serviço recomendado.</p>
+            <!-- Categoria: Serra Mármore -->
+            <button type="button" data-gallery="serra marmore" class="service-card group bg-gray-900 p-6 rounded-2xl shadow-lg border border-gray-800 text-left flex flex-col h-full w-full" aria-label="Abrir galeria de Serra Mármore">
+              <div class="relative mb-4">
+                <img src="galeria/serra%20marmore/makita.jpg" alt="Serra Mármore" loading="lazy" decoding="async" class="service-card-image" />
+                <span data-count class="absolute top-3 right-3 rounded-full border border-yellow-400/30 bg-gray-950/85 px-3 py-1 text-xs font-semibold text-yellow-400">Fotos</span>
+              </div>
+              <i data-feather="rotate-cw" class="h-7 w-7 text-yellow-400 mb-2"></i>
+              <span class="block text-lg font-bold text-white mb-2">Serra Mármore</span>
+              <span class="block text-gray-400 flex-grow text-sm leading-relaxed">Fotos e serviços com serras mármore para cortes em pedra e concreto.</span>
+              <span class="mt-4 inline-flex items-center gap-2 text-yellow-400 font-semibold text-sm">
+                Ver categoria
+                <i data-feather="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1"></i>
+              </span>
+            </button>
           </div>
         </div>
       </div>
@@ -443,6 +539,7 @@
     <section id="historia" class="py-20 sm:py-28 bg-gray-900">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center fade-in-section mb-12">
+          <p class="text-sm uppercase tracking-[0.3em] text-yellow-400 mb-3">Quem somos</p>
           <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-4">Nossa História</h2>
           <p class="text-lg text-gray-400">Conheça a trajetória da JM Elétrica</p>
         </div>
@@ -459,34 +556,34 @@
               Oferecemos desde manutenção corretiva e preventiva, até projetos completos de automação e instalação elétrica. Nosso diferencial está no <span class="text-yellow-400 font-semibold">atendimento personalizado</span> e na busca constante por tecnologias que aprimorem nossos serviços.
             </p>
           </div>
-          
+
           <div class="bg-gradient-to-br from-yellow-500/20 to-yellow-600/10 p-8 rounded-2xl border border-yellow-500/30">
             <div class="space-y-6">
               <div class="flex items-start gap-4">
                 <i data-feather="check-circle" class="h-6 w-6 text-yellow-400 flex-shrink-0 mt-1"></i>
                 <div>
-                  <h4 class="text-white font-bold text-lg">Expertise</h4>
+                  <h3 class="text-white font-bold text-lg">Expertise</h3>
                   <p class="text-gray-400 text-sm">Técnicos certificados em múltiplas disciplinas</p>
                 </div>
               </div>
               <div class="flex items-start gap-4">
                 <i data-feather="check-circle" class="h-6 w-6 text-yellow-400 flex-shrink-0 mt-1"></i>
                 <div>
-                  <h4 class="text-white font-bold text-lg">Comprometimento</h4>
+                  <h3 class="text-white font-bold text-lg">Comprometimento</h3>
                   <p class="text-gray-400 text-sm">Pontualidade e qualidade em cada projeto</p>
                 </div>
               </div>
               <div class="flex items-start gap-4">
                 <i data-feather="check-circle" class="h-6 w-6 text-yellow-400 flex-shrink-0 mt-1"></i>
                 <div>
-                  <h4 class="text-white font-bold text-lg">Inovação</h4>
+                  <h3 class="text-white font-bold text-lg">Inovação</h3>
                   <p class="text-gray-400 text-sm">Incorporamos as melhores práticas e tecnologias</p>
                 </div>
               </div>
               <div class="flex items-start gap-4">
                 <i data-feather="check-circle" class="h-6 w-6 text-yellow-400 flex-shrink-0 mt-1"></i>
                 <div>
-                  <h4 class="text-white font-bold text-lg">Segurança</h4>
+                  <h3 class="text-white font-bold text-lg">Segurança</h3>
                   <p class="text-gray-400 text-sm">Cumprimento rigoroso das normas técnicas</p>
                 </div>
               </div>
@@ -497,22 +594,93 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contato" class="py-20 sm:py-28 bg-gray-900">
-      <div class="max-w-3xl mx-auto text-center px-4 fade-in-section">
-        <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-4">Entre em Contato</h2>
-        <p class="text-lg text-gray-400 mb-8">
-          Precisa de um orçamento ou de um atendimento técnico? Fale conosco pelos canais abaixo.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="https://wa.me/5582994267368" target="_blank" class="bg-yellow-400 text-gray-900 px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-300 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-yellow-500/20 inline-flex items-center justify-center">
-            <i data-feather="message-circle" class="h-6 w-6 mr-3"></i>
-            WhatsApp: 
-            (82) 99426-7368
-          </a>
-          <a href="mailto:contato@jmeletrica-manutencao.com.br" class="bg-blue-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-blue-500/20 inline-flex items-center justify-center">
-            <i data-feather="mail" class="h-6 w-6 mr-3"></i>
-            Email: contato@jmeletrica-manutencao.com.br
-          </a>
+    <section id="contato" class="py-20 sm:py-28 bg-gray-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center fade-in-section max-w-3xl mx-auto">
+          <p class="text-sm uppercase tracking-[0.3em] text-yellow-400 mb-3">Fale com a JM Elétrica</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-4">Entre em Contato</h2>
+          <p class="text-lg text-gray-400">
+            Precisa de um orçamento ou de um atendimento técnico? Fale conosco pelos canais abaixo.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3 fade-in-section">
+          <!-- WhatsApp -->
+          <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8 shadow-lg flex flex-col">
+            <div class="flex items-center gap-4 mb-5">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-green-500/15 text-green-400 border border-green-500/30">
+                <i data-feather="message-circle" class="h-6 w-6"></i>
+              </span>
+              <h3 class="text-xl font-bold text-white">WhatsApp</h3>
+            </div>
+            <p class="text-gray-400 flex-grow leading-relaxed">Atendimento rápido para orçamentos, dúvidas e agendamento de serviços.</p>
+            <p class="mt-4 text-2xl font-bold text-yellow-400">(82) 99426-7368</p>
+            <a href="https://wa.me/5582994267368?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20com%20a%20JM%20El%C3%A9trica." target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-green-500 px-5 py-3 font-bold text-white hover:bg-green-400 transition">
+              <i data-feather="message-circle" class="h-5 w-5"></i>
+              Chamar no WhatsApp
+            </a>
+          </div>
+
+          <!-- E-mail -->
+          <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8 shadow-lg flex flex-col">
+            <div class="flex items-center gap-4 mb-5">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/30">
+                <i data-feather="mail" class="h-6 w-6"></i>
+              </span>
+              <h3 class="text-xl font-bold text-white">E-mail</h3>
+            </div>
+            <p class="text-gray-400 flex-grow leading-relaxed">Envie os detalhes do seu projeto ou equipamento por e-mail.</p>
+            <p class="mt-4 break-all text-sm sm:text-base font-semibold text-gray-200">contato@jmeletrica-manutencao.com.br</p>
+            <a href="mailto:contato@jmeletrica-manutencao.com.br?subject=Or%C3%A7amento%20-%20JM%20El%C3%A9trica" class="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-500 transition">
+              <i data-feather="mail" class="h-5 w-5"></i>
+              Enviar e-mail
+            </a>
+          </div>
+
+          <!-- Endereço -->
+          <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8 shadow-lg flex flex-col">
+            <div class="flex items-center gap-4 mb-5">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-yellow-400/15 text-yellow-400 border border-yellow-400/30">
+                <i data-feather="map-pin" class="h-6 w-6"></i>
+              </span>
+              <h3 class="text-xl font-bold text-white">Endereço</h3>
+            </div>
+            <p class="text-gray-400 flex-grow leading-relaxed">Estamos em Rio Largo, Alagoas. Use o mapa para traçar a rota até a loja.</p>
+            <address class="mt-4 not-italic text-base font-semibold text-gray-200 leading-relaxed">
+              BR-104 - Conj. Bandeirante<br>
+              Rio Largo - AL, 57100-000
+            </address>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=JM+ELETRICA+LTDA%2C+BR-104+-+Conj.+Bandeirante%2C+Rio+Largo+-+AL%2C+57100-000" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-5 py-3 font-bold text-gray-900 hover:bg-yellow-300 transition">
+              <i data-feather="navigation" class="h-5 w-5"></i>
+              Como chegar
+            </a>
+          </div>
+        </div>
+
+        <!-- Mapa -->
+        <div class="mt-10 grid gap-6 lg:grid-cols-[1fr_1.5fr] items-stretch fade-in-section">
+          <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8 shadow-lg flex flex-col justify-center">
+            <p class="text-sm uppercase tracking-[0.3em] text-yellow-400 mb-3">Localização</p>
+            <h3 class="text-2xl font-bold text-white mb-4">Venha nos visitar</h3>
+            <p class="text-gray-400 leading-relaxed">
+              Nossa loja fica na BR-104, no Conj. Bandeirante, em Rio Largo - AL. Atendemos tanto clientes da região quanto empresas de todo o estado.
+            </p>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=JM+ELETRICA+LTDA%2C+BR-104+-+Conj.+Bandeirante%2C+Rio+Largo+-+AL%2C+57100-000" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 text-yellow-400 font-semibold hover:text-yellow-300 transition">
+              <i data-feather="map" class="h-5 w-5"></i>
+              Abrir localização no Google Maps
+            </a>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-gray-800 bg-gray-900 shadow-lg min-h-[320px]">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3935.3281999311894!2d-35.842706!3d-9.4801557!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x70135e7f3e263c7%3A0x462100d8002fdb82!2sJM%20ELETRICA%20LTDA!5e0!3m2!1spt-BR!2sbr!4v1752596030021!5m2!1spt-BR!2sbr"
+              class="w-full h-80 lg:h-full min-h-[320px]"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Localização da JM Elétrica no Google Maps"
+            ></iframe>
+          </div>
         </div>
       </div>
     </section>
@@ -529,16 +697,19 @@
           <h3 class="text-xl font-bold text-yellow-400">JM Elétrica</h3>
           <p class="text-gray-400">Qualidade e segurança em cada projeto.</p>
           <div class="flex space-x-4 pt-2">
-            <a href="https://www.instagram.com/jmeletrica.ltda/" target="_blank" class="text-gray-400 hover:text-yellow-400 transition"><i data-feather="instagram" class="h-6 w-6"></i><span class="sr-only">Instagram</span></a>
-            <a href="https://www.youtube.com/jmeletrica-manutencao" target="_blank" class="text-gray-400 hover:text-yellow-400 transition"><i data-feather="youtube" class="h-6 w-6"></i><span class="sr-only">YouTube</span></a>
+            <a href="https://www.instagram.com/jmeletrica.ltda/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-yellow-400 transition" aria-label="Instagram da JM Elétrica"><i data-feather="instagram" class="h-6 w-6"></i></a>
+            <a href="https://www.youtube.com/jmeletrica-manutencao" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-yellow-400 transition" aria-label="YouTube da JM Elétrica"><i data-feather="youtube" class="h-6 w-6"></i></a>
           </div>
         </div>
-        
-        <!-- Address & Map -->
+
+        <!-- Contact Info -->
         <div class="space-y-4">
-          <h4 class="text-lg font-semibold text-white">Nosso Endereço</h4>
-          <p class="text-gray-400">Av. Intendente Júlio Calheiros, 26<br>Mata do Rolo, Rio Largo - AL</p>
-          <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3935.3281999311894!2d-35.842706!3d-9.4801557!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x70135e7f3e263c7%3A0x462100d8002fdb82!2sJM%20ELETRICA%20LTDA!5e0!3m2!1spt-BR!2sbr!4v1752596030021!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <h4 class="text-lg font-semibold text-white">Contato</h4>
+          <p class="text-gray-400">BR-104 - Conj. Bandeirante<br>Rio Largo - AL, 57100-000</p>
+          <p class="text-gray-400">
+            <a href="https://wa.me/5582994267368" target="_blank" rel="noopener noreferrer" class="hover:text-yellow-400 transition">(82) 99426-7368</a><br>
+            <a href="mailto:contato@jmeletrica-manutencao.com.br" class="hover:text-yellow-400 transition break-all">contato@jmeletrica-manutencao.com.br</a>
+          </p>
         </div>
 
         <!-- Quick Links -->
@@ -547,132 +718,309 @@
           <ul class="space-y-2">
             <li><a href="#servicos" class="text-gray-400 hover:text-yellow-400 transition">Serviços</a></li>
             <li><a href="#historia" class="text-gray-400 hover:text-yellow-400 transition">Nossa História</a></li>
-            <li><a href="#diagnostico-ia" class="text-gray-400 hover:text-yellow-400 transition">Diagnóstico IA</a></li>
             <li><a href="#contato" class="text-gray-400 hover:text-yellow-400 transition">Contato</a></li>
-            <li> <a href="/criartabela" title="Criar tabelas" class="text-gray-300 hover:text-yellow-400 transition-colors duration-300 font-medium">Criar Tabelas</a></li>
           </ul>
         </div>
       </div>
-      <div class="mt-12 border-t border-gray-800 pt-8 text-center"><p class="text-gray-500">&copy; 2025 JM Elétrica – Todos os direitos reservados. | CNPJ: 49.006.662/0001-68</p></div>
-     
+      <div class="mt-12 border-t border-gray-800 pt-8 text-center">
+        <p class="text-gray-500">&copy; <span id="current-year">2026</span> JM Elétrica – Todos os direitos reservados. | CNPJ: 49.006.662/0001-68</p>
+      </div>
     </div>
   </footer>
+
+  <!-- Botão flutuante do WhatsApp -->
+  <a href="https://wa.me/5582994267368?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20com%20a%20JM%20El%C3%A9trica." target="_blank" rel="noopener noreferrer" class="whatsapp-float fixed bottom-5 right-5 z-40 inline-flex h-14 items-center justify-center gap-2 rounded-full bg-green-500 px-4 font-bold text-white shadow-2xl hover:bg-green-400" aria-label="Falar com a JM Elétrica no WhatsApp">
+    <i data-feather="message-circle" class="h-6 w-6"></i>
+    <span class="hidden sm:inline">WhatsApp</span>
+  </a>
+
+  <!-- ======================================================= -->
+  <!-- Modal / Popup de imagens (mesma página)                 -->
+  <!-- ======================================================= -->
+  <div id="gallery-modal" class="fixed inset-0 z-[100] hidden" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title" aria-describedby="gallery-modal-desc">
+    <div id="gallery-modal-backdrop" class="absolute inset-0 bg-black/90 backdrop-blur-sm"></div>
+
+    <div class="relative z-10 flex h-full flex-col px-3 py-3 sm:px-6 sm:py-5">
+      <!-- Cabeçalho do modal -->
+      <div class="mx-auto flex w-full max-w-7xl items-start justify-between gap-4">
+        <div class="min-w-0">
+          <p class="mb-1 text-[11px] uppercase tracking-[0.25em] text-yellow-400">Portfólio JM Elétrica</p>
+          <h2 id="gallery-modal-title" class="truncate text-xl font-bold text-white sm:text-2xl"></h2>
+          <p id="gallery-modal-desc" class="truncate text-xs text-gray-400 sm:text-sm"></p>
+        </div>
+        <button id="gallery-modal-close" type="button" class="shrink-0 rounded-full border border-gray-700 bg-gray-900/80 p-2 text-gray-300 hover:border-yellow-400 hover:text-yellow-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400" aria-label="Fechar galeria">
+          <i data-feather="x" class="h-6 w-6"></i>
+        </button>
+      </div>
+
+      <!-- Imagem principal -->
+      <div class="relative flex min-h-0 flex-1 items-center justify-center py-3 sm:py-4">
+        <button id="gallery-modal-prev" type="button" class="modal-nav-btn absolute left-1 top-1/2 z-20 -translate-y-1/2 rounded-full border border-gray-600 bg-gray-950/80 p-2 text-white hover:border-yellow-400 hover:text-yellow-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 sm:left-2 sm:p-3" aria-label="Imagem anterior">
+          <i data-feather="chevron-left" class="h-7 w-7"></i>
+        </button>
+
+        <figure class="flex h-full w-full max-w-5xl min-w-0 flex-col items-center justify-center">
+          <div id="gallery-modal-stage" class="relative flex h-full max-h-full w-full items-center justify-center overflow-hidden rounded-xl border border-gray-800 bg-gray-950/70 p-2 sm:p-4" style="touch-action: pan-y;">
+            <img id="gallery-modal-image" src="" alt="" class="max-h-full max-w-full select-none object-contain" draggable="false" decoding="async" />
+            <div id="gallery-modal-error" class="hidden rounded-lg border border-red-500/30 bg-red-950/50 px-6 py-8 text-center text-sm text-red-300">
+              Não foi possível carregar esta imagem.
+            </div>
+          </div>
+          <figcaption id="gallery-modal-caption" class="mt-3 min-h-[1.25rem] text-center text-sm text-gray-300"></figcaption>
+        </figure>
+
+        <button id="gallery-modal-next" type="button" class="modal-nav-btn absolute right-1 top-1/2 z-20 -translate-y-1/2 rounded-full border border-gray-600 bg-gray-950/80 p-2 text-white hover:border-yellow-400 hover:text-yellow-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 sm:right-2 sm:p-3" aria-label="Próxima imagem">
+          <i data-feather="chevron-right" class="h-7 w-7"></i>
+        </button>
+      </div>
+
+      <!-- Contador + miniaturas -->
+      <div class="mx-auto w-full max-w-7xl">
+        <div class="mb-2 flex items-center justify-between gap-3 text-xs text-gray-400">
+          <span id="gallery-modal-counter" aria-live="polite"></span>
+          <span class="hidden text-gray-500 sm:inline">Use ← → para navegar • Esc para fechar</span>
+        </div>
+        <div id="gallery-modal-thumbs" class="no-scrollbar flex gap-2 overflow-x-auto pb-2" aria-label="Miniaturas da galeria"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dados das galerias (gerado por generate_gallery.py) -->
+  <script src="galeria/galeria-data.js"></script>
 
   <!-- ======================================================= -->
   <!-- Scripts                                                 -->
   <!-- ======================================================= -->
   <script>
     // Feather Icons Replacement
-    feather.replace();
+    if (window.feather) feather.replace();
+
+    // Ano atual no rodapé
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     // Mobile Menu Toggle
     const mobileMenuButton = document.getElementById('mobile-menu-button');
     const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuButton.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    document.querySelectorAll('#mobile-menu a').forEach(link => {
+    if (mobileMenuButton && mobileMenu) {
+      mobileMenuButton.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuButton.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
+          mobileMenu.classList.add('hidden');
+          mobileMenuButton.setAttribute('aria-expanded', 'false');
         });
-    });
+      });
+    }
 
     // Fade-in on scroll animation
     const sections = document.querySelectorAll('.fade-in-section');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      sections.forEach(section => observer.observe(section));
+    } else {
+      sections.forEach(section => section.classList.add('is-visible'));
+    }
+
+    // =======================================================
+    // Popup de galerias (mesma página, sem redirecionar)
+    // =======================================================
+    (function () {
+      const galleryData = window.JM_GALLERY || { services: {}, categories: {} };
+      const modal = document.getElementById('gallery-modal');
+      if (!modal) return;
+
+      const backdrop = document.getElementById('gallery-modal-backdrop');
+      const closeBtn = document.getElementById('gallery-modal-close');
+      const prevBtn = document.getElementById('gallery-modal-prev');
+      const nextBtn = document.getElementById('gallery-modal-next');
+      const titleEl = document.getElementById('gallery-modal-title');
+      const descEl = document.getElementById('gallery-modal-desc');
+      const captionEl = document.getElementById('gallery-modal-caption');
+      const counterEl = document.getElementById('gallery-modal-counter');
+      const stageEl = document.getElementById('gallery-modal-stage');
+      const imageEl = document.getElementById('gallery-modal-image');
+      const errorEl = document.getElementById('gallery-modal-error');
+      const thumbsEl = document.getElementById('gallery-modal-thumbs');
+
+      let items = [];
+      let currentIndex = 0;
+      let lastFocused = null;
+      let touchStartX = null;
+
+      function getGallery(key) {
+        if (galleryData.services && galleryData.services[key]) return galleryData.services[key];
+        if (galleryData.categories && galleryData.categories[key]) return galleryData.categories[key];
+        return null;
+      }
+
+      function updateCounts() {
+        document.querySelectorAll('[data-gallery]').forEach(trigger => {
+          const data = getGallery(trigger.getAttribute('data-gallery'));
+          if (!data) return;
+          const badge = trigger.querySelector('[data-count]');
+          if (!badge) return;
+          const count = data.images ? data.images.length : 0;
+          badge.textContent = count === 0 ? 'Sem fotos' : count === 1 ? '1 foto' : count + ' fotos';
+        });
+      }
+
+      function renderThumbs() {
+        thumbsEl.innerHTML = '';
+        items.forEach((item, i) => {
+          const thumb = document.createElement('button');
+          thumb.type = 'button';
+          thumb.className = 'modal-thumb focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400';
+          thumb.setAttribute('aria-label', 'Ver imagem ' + (i + 1) + ': ' + (item.title || ''));
+          const img = document.createElement('img');
+          img.src = item.src;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          thumb.appendChild(img);
+          thumb.addEventListener('click', () => showSlide(i));
+          thumbsEl.appendChild(thumb);
+        });
+      }
+
+      function setActiveThumb() {
+        Array.from(thumbsEl.children).forEach((thumb, i) => {
+          const active = i === currentIndex;
+          thumb.classList.toggle('is-active', active);
+          thumb.setAttribute('aria-current', active ? 'true' : 'false');
+          if (active && thumb.scrollIntoView) {
+            thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        });
+      }
+
+      function showSlide(index) {
+        if (!items.length) return;
+        currentIndex = (index + items.length) % items.length;
+        const item = items[currentIndex];
+
+        errorEl.classList.add('hidden');
+        imageEl.classList.remove('hidden');
+        imageEl.src = item.src;
+        imageEl.alt = item.title || titleEl.textContent || 'Imagem do portfólio';
+
+        captionEl.textContent = item.title || '';
+        counterEl.textContent = 'Imagem ' + (currentIndex + 1) + ' de ' + items.length;
+
+        const hasMultiple = items.length > 1;
+        prevBtn.classList.toggle('hidden', !hasMultiple);
+        nextBtn.classList.toggle('hidden', !hasMultiple);
+        setActiveThumb();
+      }
+
+      function openGallery(key) {
+        const data = getGallery(key);
+        if (!data || !data.images || !data.images.length) return;
+
+        items = data.images;
+        currentIndex = 0;
+        lastFocused = document.activeElement;
+
+        titleEl.textContent = data.title || '';
+        descEl.textContent = data.desc || '';
+        descEl.classList.toggle('hidden', !data.desc);
+
+        renderThumbs();
+        showSlide(0);
+
+        modal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        closeBtn.focus();
+      }
+
+      function closeGallery() {
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        imageEl.src = '';
+        thumbsEl.innerHTML = '';
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus();
+        }
+      }
+
+      imageEl.addEventListener('load', () => {
+        errorEl.classList.add('hidden');
+        imageEl.classList.remove('hidden');
+      });
+      imageEl.addEventListener('error', () => {
+        imageEl.classList.add('hidden');
+        errorEl.classList.remove('hidden');
+      });
+
+      document.querySelectorAll('[data-gallery]').forEach(trigger => {
+        trigger.addEventListener('click', () => openGallery(trigger.getAttribute('data-gallery')));
+      });
+
+      closeBtn.addEventListener('click', closeGallery);
+      backdrop.addEventListener('click', closeGallery);
+      prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
+      nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
+
+      document.addEventListener('keydown', (event) => {
+        if (modal.classList.contains('hidden')) return;
+
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closeGallery();
+          return;
+        }
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          showSlide(currentIndex - 1);
+          return;
+        }
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          showSlide(currentIndex + 1);
+          return;
+        }
+        if (event.key === 'Tab') {
+          const focusables = Array.from(modal.querySelectorAll('button:not(.hidden), [href], [tabindex]:not([tabindex="-1"])'))
+            .filter(el => el.offsetParent !== null);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
         }
       });
-    }, { threshold: 0.1 });
-    sections.forEach(section => { observer.observe(section); });
 
-    // Lightbox Options
-    lightbox.option({
-      'resizeDuration': 200,
-      'wrapAround': true,
-      'albumLabel': "Imagem %1 de %2"
-    });
-
-    // AI Diagnostic Tool Logic
-    const analyzeButton = document.getElementById('analyze-button');
-    const problemInput = document.getElementById('problem-input');
-    const aiResultContainer = document.getElementById('ai-result');
-    const loader = document.getElementById('loader');
-    const resultContent = document.getElementById('result-content');
-
-    analyzeButton.addEventListener('click', async () => {
-      const userProblem = problemInput.value.trim();
-      if (!userProblem) {
-        alert('Por favor, descreva o seu problema na caixa de texto.');
-        return;
-      }
-
-      aiResultContainer.classList.remove('hidden');
-      resultContent.classList.add('hidden');
-      loader.classList.remove('hidden');
-      analyzeButton.disabled = true;
-      analyzeButton.innerText = 'A analisar...';
-
-      const apiUrl = `${window.location.origin}/api/diagnostico`; 
-
-      try {
-        const payload = { problem: userProblem };
-
-        const response = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (!response.ok) {
-            const errorData = await response.json().catch(() => ({ error: 'Erro de comunicação com o servidor.' }));
-            throw new Error(errorData.error || `Erro de comunicação com o servidor! Status: ${response.status}`);
+      // Swipe no celular
+      stageEl.addEventListener('touchstart', (event) => {
+        if (event.changedTouches && event.changedTouches.length) {
+          touchStartX = event.changedTouches[0].clientX;
         }
-
-        const analysis = await response.json();
-
-        if (!analysis.diagnostico_preliminar || !analysis.servico_recomendado) {
-            throw new Error("A resposta da IA não continha os dados esperados.");
+      }, { passive: true });
+      stageEl.addEventListener('touchend', (event) => {
+        if (touchStartX === null || !event.changedTouches || !event.changedTouches.length) return;
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(deltaX) > 45) {
+          showSlide(currentIndex + (deltaX < 0 ? 1 : -1));
         }
+      }, { passive: true });
 
-        const whatsappMessage = `Olá, usei o diagnóstico por IA no site e tive o seguinte problema: "${userProblem}". O serviço recomendado foi "${analysis.servico_recomendado}". Gostaria de um orçamento.`;
-        const whatsappUrl = `https://wa.me/5582994267368?text=${encodeURIComponent(whatsappMessage)}`;
-
-        let resultHTML = `
-          <h4 class="text-xl font-bold text-yellow-400 mb-3">Análise Preliminar</h4>
-          <p class="text-gray-300 mb-4">${analysis.diagnostico_preliminar}</p>
-          <h5 class="text-lg font-semibold text-white mb-2">Possíveis Causas</h5>
-          <ul class="list-disc list-inside text-gray-400 mb-4">
-            ${analysis.possiveis_causas.map(causa => `<li>${causa}</li>`).join('')}
-          </ul>
-          <div class="bg-red-900/50 border border-red-500/50 text-red-300 p-3 rounded-lg mb-4">
-            <p class="font-bold">Aviso de Segurança!</p>
-            <p>${analysis.aviso_seguranca}</p>
-          </div>
-          <h5 class="text-lg font-semibold text-white mb-2">Serviço Recomendado</h5>
-          <p class="text-gray-300 mb-6">${analysis.servico_recomendado}</p>
-          <a href="${whatsappUrl}" target="_blank" class="bg-green-500 text-white px-6 py-3 rounded-lg font-bold text-lg hover:bg-green-400 transition-all duration-300 inline-flex items-center justify-center w-full sm:w-auto">
-              <i data-feather="message-circle" class="h-6 w-6 mr-3"></i>
-              Pedir Orçamento no WhatsApp
-          </a>
-        `;
-        
-        resultContent.innerHTML = resultHTML;
-        feather.replace();
-
-      } catch (error) {
-        console.error('ERRO DETALHADO NO FRONTEND:', error);
-        resultContent.innerHTML = `<p class="text-red-400">Ocorreu um erro ao processar o seu pedido. Por favor, tente novamente mais tarde ou contacte-nos diretamente. Detalhe: ${error.message}</p>`;
-      } finally {
-        loader.classList.add('hidden');
-        resultContent.classList.remove('hidden');
-        analyzeButton.disabled = false;
-        analyzeButton.innerText = 'Analisar Problema';
-      }
-    });
+      updateCounts();
+    })();
   </script>
-
 </body>
 </html>
